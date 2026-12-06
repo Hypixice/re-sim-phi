@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.vite/
+.vite-cache/
+*.log
+*.tsbuildinfo
+.eslintcache
+.DS_Store
+Thumbs.db
+
+# 本地静态服务器日志
+_serve.log
+_serve.err
+_serve.err.log
+
+# 本地开发笔记
+engine/_noise_build.txt
+
+# 本地参考目录与原始大素材（不提交到远程仓库）
+美术资源/
+参考/

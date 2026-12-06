@@ -1,0 +1,32 @@
+{
+  "name": "re-sim-phi",
+  "version": "1.5.9.2",
+  "private": true,
+  "type": "module",
+  "description": "Phigros chart player core — parse, render and judge .pez / .rpe / official PGS charts in the browser, no plugin required",
+  "license": "GPL-3.0-only",
+  "author": "Hypixice",
+  "contributors": [
+    "lchzh3473 (sim-phi, @sim-phi/extends upstream)"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "install:all": "npm --prefix chart-converter install && npm --prefix engine install",
+    "build": "npm --prefix chart-converter run build && npm --prefix engine run build",
+    "build:converter": "npm --prefix chart-converter run build",
+    "build:engine": "npm --prefix engine run build",
+    "dev": "npm --prefix engine run dev",
+    "serve": "node scripts/serve.mjs engine/dist 5188",
+    "test": "node scripts/test.mjs",
+    "check:case": "node scripts/check-case.mjs"
+  },
+  "keywords": [
+    "phigros",
+    "rhythm-game",
+    "chart-player",
+    "h5",
+    "canvas"
+  ]
+}

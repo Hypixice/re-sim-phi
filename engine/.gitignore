@@ -1,0 +1,18 @@
+node_modules
+dist
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+# qwq
+pnpm-lock.yaml
+rubbish
+* copy
+* copy.*
+public/local
+public/lib
+public/service-worker.js
+# public/utils 上游是 gitignore 的（作者的页面工具，从别处同步过来）。
+# 但它是 src/external.ts 的编译期依赖，CI 里没有就会挂，这里改为入库。
+# public/utils

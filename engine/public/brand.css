@@ -1,0 +1,1069 @@
+/* PhiPlay — 门户页样式
+ * 基于 MDUI 2 的 Material Design 3 设计令牌（--mdui-*），只做排版与控件外观，
+ * 不改动引擎依赖的元素 id 与原生 input/select 语义。
+ */
+
+/* ── 配色：中性深色 + 青蓝主色 ───────────────────────────── */
+:root,
+.mdui-theme-dark {
+  --pp-font: 'Roboto', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --mdui-color-primary: 130, 207, 255;
+  --mdui-color-on-primary: 0, 47, 61;
+  --mdui-color-primary-container: 0, 71, 91;
+  --mdui-color-on-primary-container: 202, 236, 255;
+  --mdui-color-secondary: 176, 200, 212;
+  --mdui-color-on-secondary: 26, 50, 60;
+  --mdui-color-secondary-container: 51, 75, 85;
+  --mdui-color-on-secondary-container: 204, 228, 240;
+
+  --mdui-color-surface: 18, 19, 22;
+  --mdui-color-surface-dim: 13, 14, 17;
+  --mdui-color-surface-bright: 58, 59, 64;
+  --mdui-color-surface-container-lowest: 10, 11, 13;
+  --mdui-color-surface-container-low: 24, 25, 29;
+  --mdui-color-surface-container: 28, 29, 34;
+  --mdui-color-surface-container-high: 37, 38, 43;
+  --mdui-color-surface-container-highest: 46, 47, 52;
+  --mdui-color-surface-variant: 64, 71, 75;
+  --mdui-color-on-surface: 228, 226, 227;
+  --mdui-color-on-surface-variant: 190, 199, 204;
+  --mdui-color-outline: 140, 149, 154;
+  --mdui-color-outline-variant: 62, 71, 76;
+  --mdui-color-background: 13, 14, 17;
+  --mdui-color-on-background: 228, 226, 227;
+
+  --pp-radius: var(--mdui-shape-corner-large);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--pp-font);
+  background: rgb(var(--mdui-color-background));
+  color: rgb(var(--mdui-color-on-surface));
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 引擎脚本会把 .main 显示出来（utils/style.css 里默认 display:none） */
+.main {
+  display: block;
+}
+
+.index {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  padding: 32px 16px 40px;
+}
+
+/* ── 页头（小号 top app bar） ────────────────────────────── */
+.appbar {
+  text-align: left;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 1240px;
+  padding: 4px 4px 0;
+}
+
+.appbar__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: rgb(var(--mdui-color-primary));
+}
+
+.appbar__mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.appbar__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.75rem;
+  letter-spacing: 0;
+  color: rgb(var(--mdui-color-on-surface));
+}
+
+.title small {
+  margin-left: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgb(var(--mdui-color-on-surface-variant));
+}
+
+.tagline {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: rgb(var(--mdui-color-on-surface-variant));
+}
+
+.info {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  color: rgb(var(--mdui-color-outline));
+}
+
+.info a {
+  color: rgb(var(--mdui-color-primary));
+  text-decoration: none;
+}
+
+.info a:hover {
+  text-decoration: underline;
+}
+
+/* ── 主卡片 ─────────────────────────────────────────────── */
+.card {
+  text-align: left;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1240px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border-radius: var(--pp-radius);
+  background: rgb(var(--mdui-color-surface-container-low));
+  border: 1px solid rgb(var(--mdui-color-outline-variant) / 0.55);
+}
+
+.card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  padding-bottom: 4px;
+}
+
+#uploader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#uploader-select {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#uploader-select label,
+.pack-row label[for='pack-file'],
+#uploader-pack {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--mdui-shape-corner-full);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.00625rem;
+  color: rgb(var(--mdui-color-primary));
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--mdui-motion-duration-short2) var(--mdui-motion-easing-standard);
+}
+
+#uploader-select label:hover,
+.pack-row label[for='pack-file']:hover,
+#uploader-pack:hover {
+  background: rgb(var(--mdui-color-primary) / 0.08);
+}
+
+.pack-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+#pack-file {
+  display: none;
+}
+
+.pack-status {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--mdui-shape-corner-small);
+  border: 1px solid rgb(var(--mdui-color-outline-variant));
+  font-size: 0.75rem;
+  letter-spacing: 0.025rem;
+  color: rgb(var(--mdui-color-on-surface-variant));
+  white-space: nowrap;
+}
+
+.pack-status[data-state='ok'] {
+  border-color: transparent;
+  background: rgb(var(--mdui-color-secondary-container));
+  color: rgb(var(--mdui-color-on-secondary-container));
+}
+
+.pack-status[data-state='error'] {
+  border-color: transparent;
+  background: rgb(var(--mdui-color-error-container));
+  color: rgb(var(--mdui-color-on-error-container));
+}
+
+.card__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgb(var(--mdui-color-outline-variant) / 0.45);
+}
+
+/* ── 按钮：原生 input 与 MDUI 组件统一成 MD3 外观 ───────── */
+.index input[type='button'],
+.practice-controls button {
+  appearance: none;
+  height: 40px;
+  padding: 0 20px;
+  border: none;
+  border-radius: var(--mdui-shape-corner-full);
+  background: transparent;
+  color: rgb(var(--mdui-color-primary));
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.00625rem;
+  cursor: pointer;
+  transition:
+    background-color var(--mdui-motion-duration-short2) var(--mdui-motion-easing-standard),
+    box-shadow var(--mdui-motion-duration-short2) var(--mdui-motion-easing-standard);
+}
+
+.index input[type='button']:hover,
+.practice-controls button:hover {
+  background: rgb(var(--mdui-color-primary) / 0.08);
+}
+
+.index input.mdui-fill,
+.practice-controls button#practice-start-button {
+  background: rgb(var(--mdui-color-primary));
+  color: rgb(var(--mdui-color-on-primary));
+  padding: 0 24px;
+}
+
+.index input.mdui-fill:hover {
+  background: rgb(var(--mdui-color-primary) / 0.9);
+  box-shadow: var(--mdui-elevation-level1);
+}
+
+.index input.mdui-tonal {
+  background: rgb(var(--mdui-color-secondary-container));
+  color: rgb(var(--mdui-color-on-secondary-container));
+  padding: 0 24px;
+}
+
+.index input.mdui-tonal:hover {
+  background: rgb(var(--mdui-color-secondary-container) / 0.88);
+}
+
+.index input.mdui-large {
+  height: 48px;
+  padding: 0 32px;
+  font-size: 0.9375rem;
+}
+
+.index input[type='button'].disabled,
+.index input[type='button']:disabled,
+.index .disabled input[type='button'],
+.index .disabled label {
+  opacity: 0.38;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/* ── 表单 ───────────────────────────────────────────────── */
+#select {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 16px 0 4px;
+  transition: opacity var(--mdui-motion-duration-short3) var(--mdui-motion-easing-standard);
+}
+
+#select.disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+#select .fields {
+  display: grid;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+#select .field {
+  display: flex;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field > span {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.025rem;
+  color: rgb(var(--mdui-color-on-surface-variant));
+  padding-left: 2px;
+}
+
+.field select,
+.field .input {
+  width: 100%;
+  height: 52px;
+  margin: 0;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: rgb(var(--mdui-color-on-surface));
+  background: rgb(var(--mdui-color-surface-container-high));
+  border: none;
+  border-bottom: 1px solid rgb(var(--mdui-color-outline));
+  border-radius: var(--mdui-shape-corner-extra-small) var(--mdui-shape-corner-extra-small) 0 0;
+  appearance: none;
+  transition:
+    background-color var(--mdui-motion-duration-short2) var(--mdui-motion-easing-standard),
+    border-color var(--mdui-motion-duration-short2) var(--mdui-motion-easing-standard);
+}
+
+.field select {
+  padding-right: 34px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='%23bec7cc'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.field select:hover,
+.field .input:hover {
+  background-color: rgb(var(--mdui-color-surface-container-highest));
+}
+
+.field select:focus,
+.field .input:focus {
+  outline: none;
+  border-bottom: 2px solid rgb(var(--mdui-color-primary));
+  background-color: rgb(var(--mdui-color-surface-container-highest));
+}
+
+.field .input::placeholder {
+  color: rgb(var(--mdui-color-outline));
+}
+
+.field select option {
+  background: rgb(var(--mdui-color-surface-container-high));
+  color: rgb(var(--mdui-color-on-surface));
+}
+
+.field.narrow {
+  max-width: 100%;
+}
+
+/* ── 开关：原生 checkbox 按 MD3 开关外观绘制 ─────────────
+ * 必须保持原生 input，因为引擎的 status.reg() 只接受
+ * <input> / <select> / <textarea>（其它节点会抛
+ * "Node must be <input>, <select> or <textarea>"）。
+ */
+#select .toggles {
+  display: grid;
+}
+.toggles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 4px 18px;
+  padding: 2px 0;
+}
+
+.toggles > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+}
+
+#select .toggles input[type='checkbox'],
+.practice-loop input[type='checkbox'] {
+  display: inline-block !important;
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 52px;
+  height: 32px;
+  margin: 0;
+  border: 2px solid rgb(var(--mdui-color-outline));
+  border-radius: var(--mdui-shape-corner-full);
+  background: rgb(var(--mdui-color-surface-container-highest));
+  cursor: pointer;
+  transition:
+    background-color var(--mdui-motion-duration-short3) var(--mdui-motion-easing-standard),
+    border-color var(--mdui-motion-duration-short3) var(--mdui-motion-easing-standard);
+}
+
+.toggles input[type='checkbox']::after,
+.practice-loop input[type='checkbox']::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgb(var(--mdui-color-outline));
+  transform: translateY(-50%);
+  transition:
+    left var(--mdui-motion-duration-short3) var(--mdui-motion-easing-emphasized),
+    width var(--mdui-motion-duration-short3) var(--mdui-motion-easing-emphasized),
+    height var(--mdui-motion-duration-short3) var(--mdui-motion-easing-emphasized),
+    background-color var(--mdui-motion-duration-short3) var(--mdui-motion-easing-standard);
+}
+
+#select .toggles input[type='checkbox']:checked,
+.practice-loop input[type='checkbox']:checked {
+  background: rgb(var(--mdui-color-primary));
+  border-color: rgb(var(--mdui-color-primary));
+}
+
+#select .toggles input[type='checkbox']:checked::after,
+.practice-loop input[type='checkbox']:checked::after {
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  background: rgb(var(--mdui-color-on-primary));
+}
+
+#select .toggles input[type='checkbox']:focus-visible {
+  outline: 2px solid rgb(var(--mdui-color-primary));
+  outline-offset: 3px;
+}
+
+#select .toggles input[type='checkbox'] + label::before,
+.practice-loop input[type='checkbox'] + label::before {
+  display: none !important;
+  content: none !important;
+}
+
+.toggles label {
+  font-size: 0.875rem;
+  letter-spacing: 0.00625rem;
+  color: rgb(var(--mdui-color-on-surface-variant));
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggles > div.disabled,
+.toggles > div.disabled label {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+/* ── 播放行 ─────────────────────────────────────────────── */
+#select .play-row {
+  display: flex;
+}
+.play-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0 0;
+}
+
+.status {
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: rgb(var(--mdui-color-on-surface-variant));
+  padding-top: 6px;
+  min-height: 24px;
+}
+
+.status strong {
+  font-weight: 400;
+}
+
+/* ── 舞台 ───────────────────────────────────────────────── */
+#stage {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1240px;
+  border-radius: var(--pp-radius);
+  overflow: hidden;
+  background: #000;
+  box-shadow: var(--mdui-elevation-level2);
+}
+
+#stage:has(canvas.fade) {
+  display: none;
+}
+
+#stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ── 覆盖层与页脚 ───────────────────────────────────────── */
+.cover-view {
+  border-radius: var(--pp-radius);
+}
+
+.footer {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1240px;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: rgb(var(--mdui-color-outline));
+  padding-top: 4px;
+}
+
+.footer p {
+  margin: 2px 0;
+}
+
+.footer a {
+  color: rgb(var(--mdui-color-primary));
+  text-decoration: none;
+}
+
+/* 嵌入 TurboWarp / iframe 时铺满 */
+body.embedded {
+  overflow: hidden;
+}
+
+body.embedded .index {
+  padding: 0;
+  gap: 0;
+}
+
+body.embedded .appbar,
+body.embedded .card,
+body.embedded .footer {
+  display: none;
+}
+
+body.embedded .layout {
+  display: block !important;
+  max-width: none;
+  margin: 0;
+}
+
+body.embedded .panel,
+body.embedded .board__bar,
+body.embedded .status {
+  display: none !important;
+}
+
+body.embedded .board {
+  position: static;
+  gap: 0;
+}
+body.embedded #stage {
+  display: block !important;
+  max-width: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .index {
+    padding: 20px 10px 28px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .pack-row {
+    margin-left: 0;
+  }
+
+  .fields {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+}
+
+/* ── 上传谱面下拉菜单（MD3 菜单样式） ──────────────────── */
+#uploader {
+  position: relative;
+}
+
+#uploader-select {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 168px;
+  padding: 6px;
+  border: none;
+  border-radius: var(--mdui-shape-corner-small);
+  background: rgb(var(--mdui-color-surface-container-high));
+  box-shadow: var(--mdui-elevation-level3);
+  overflow: hidden;
+}
+
+#uploader-select > label {
+  justify-content: flex-start;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--mdui-shape-corner-extra-small);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.00625rem;
+  color: rgb(var(--mdui-color-on-surface));
+  text-align: left;
+}
+
+#uploader-select > label:hover {
+  background: rgb(var(--mdui-color-on-surface) / 0.08);
+  color: rgb(var(--mdui-color-on-surface));
+}
+
+/* ── 引擎内建弹窗 / 消息盒：跟随深色主题 ──────────────── */
+.modal-window,
+.modal,
+.msg-box-wrap {
+  border-radius: var(--pp-radius) !important;
+}
+
+.msgbox {
+  border-color: rgb(var(--mdui-color-outline-variant));
+  border-radius: var(--mdui-shape-corner-small);
+  font-family: 'Roboto Mono', Consolas, Menlo, monospace;
+}
+
+.msgbox[type='notice'] {
+  background-color: rgb(var(--mdui-color-surface-container-high));
+  color: rgb(var(--mdui-color-on-surface));
+}
+
+.msgbox[type='warn'] {
+  background-color: rgb(255 214 130 / 0.14);
+  color: rgb(255 214 130);
+}
+
+.msgbox[type='error'] {
+  background-color: rgb(var(--mdui-color-error-container) / 0.35);
+  color: rgb(var(--mdui-color-error));
+}
+
+/* 日志/设置弹层容器 */
+.cover-view .view-content,
+.cover-view .view-nav {
+  color: rgb(var(--mdui-color-on-surface));
+}
+
+.cover-view .view-nav a {
+  color: rgb(var(--mdui-color-primary));
+}
+
+/* ── 弹层（fireModal / 资源管理 / 更多设置 / 日志） ────── */
+.cover-view {
+  color: rgb(var(--mdui-color-on-surface));
+}
+
+.cover-view .view-nav {
+  border: none;
+  border-radius: var(--mdui-shape-corner-medium) var(--mdui-shape-corner-medium) 0 0;
+  background: rgb(var(--mdui-color-surface-container-high));
+  overflow: hidden;
+}
+
+.cover-view .view-nav a,
+.cover-view .view-nav p {
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: rgb(var(--mdui-color-on-surface-variant));
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.009375rem;
+  padding: 0.75rem 0.5rem;
+}
+
+.cover-view .view-nav a:hover,
+.cover-view .view-nav a.active {
+  background: rgb(var(--mdui-color-primary) / 0.12);
+  color: rgb(var(--mdui-color-primary));
+}
+
+.cover-view .view-content {
+  margin-top: 0;
+  border: none;
+  border-radius: 0 0 var(--mdui-shape-corner-medium) var(--mdui-shape-corner-medium);
+  background: rgb(var(--mdui-color-surface-container));
+  color: rgb(var(--mdui-color-on-surface));
+  padding: 3% 4% 2.5%;
+}
+
+.cover-view .view-content a {
+  color: rgb(var(--mdui-color-primary));
+}
+
+.cover-view .view-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.cover-view .view-content::-webkit-scrollbar-thumb {
+  background: rgb(var(--mdui-color-outline-variant));
+  border-radius: 8px;
+}
+
+/* ── 左右栏布局 ─────────────────────────────────────────── */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 384px) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  text-align: left;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  text-align: left;
+  position: sticky;
+  top: 16px;
+}
+
+.board .card {
+  max-width: none;
+}
+
+.board__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  border-radius: var(--pp-radius);
+  background: rgb(var(--mdui-color-surface-container-low) / 0.72);
+  border: 1px solid rgb(var(--mdui-color-outline-variant) / 0.45);
+}
+
+.board__bar .play-row {
+  justify-content: flex-start;
+  padding: 0;
+}
+
+.view-btns {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* ── 曲绘预览 ───────────────────────────────────────────── */
+.cover-card {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--pp-radius);
+  overflow: hidden;
+  background: rgb(var(--mdui-color-surface-container-lowest));
+  border: 1px solid rgb(var(--mdui-color-outline-variant) / 0.55);
+  box-shadow: var(--mdui-elevation-level1);
+}
+
+.cover-card canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cover-card__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  color: rgb(var(--mdui-color-outline));
+  pointer-events: none;
+}
+
+.cover-card.is-filled .cover-card__empty {
+  display: none;
+}
+
+/* ── 总音量 ─────────────────────────────────────────────── */
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: rgb(var(--mdui-color-on-surface-variant));
+  white-space: nowrap;
+}
+
+.volume output {
+  min-width: 3.2em;
+  text-align: right;
+  color: rgb(var(--mdui-color-on-surface));
+  font-variant-numeric: tabular-nums;
+}
+
+#input-master-volume {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 128px;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+
+#input-master-volume::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(var(--mdui-color-surface-container-highest));
+}
+
+#input-master-volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: rgb(var(--mdui-color-primary));
+  border: none;
+}
+
+#input-master-volume::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(var(--mdui-color-surface-container-highest));
+}
+
+#input-master-volume::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: rgb(var(--mdui-color-primary));
+}
+
+/* ── 网页全屏：隐藏页头/左栏/页脚，舞台铺满 ───────────── */
+html.page-fullscreen body {
+  overflow: hidden;
+}
+
+html.page-fullscreen .appbar,
+html.page-fullscreen .panel,
+html.page-fullscreen .footer {
+  display: none;
+}
+
+html.page-fullscreen .index {
+  padding: 0;
+  gap: 0;
+}
+
+html.page-fullscreen .layout {
+  display: block;
+  max-width: none;
+}
+
+html.page-fullscreen .board {
+  position: static;
+}
+
+html.page-fullscreen .board__bar {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 80;
+  opacity: 0.35;
+  transition: opacity 0.2s ease;
+}
+
+html.page-fullscreen .board__bar:hover {
+  opacity: 1;
+}
+
+html.page-fullscreen .board .status {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  z-index: 40;
+  padding: 0;
+  min-height: 0;
+  color: rgb(var(--mdui-color-inverse-on-surface));
+  text-shadow: 0 1px 3px #000;
+}
+
+/* 沉浸模式：舞台按 16:9 顶满视口（引擎会按 #stage 的真实尺寸重算画布，所以不会拉伸变形） */
+html.page-fullscreen .board {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  gap: 0;
+}
+
+html.page-fullscreen #stage,
+#stage:fullscreen {
+  width: min(100vw, calc(100vh * 16 / 9)) !important;
+  height: min(100vh, calc(100vw * 9 / 16)) !important;
+  max-width: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: #000;
+}
+
+html.page-fullscreen #stage canvas,
+#stage:fullscreen canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+html.page-fullscreen .board__bar {
+  position: fixed;
+  z-index: 80;
+}
+
+html.page-fullscreen .board .status,
+#stage:fullscreen ~ .status {
+  z-index: 80;
+}
+
+@media (max-width: 940px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .board {
+    position: static;
+  }
+
+  .view-btns {
+    margin-left: 0;
+  }
+}
+
+/* ── MDUI 2 Web Components 布局与适配 ─────────────────────── */
+mdui-top-app-bar.appbar {
+  position: relative;
+  height: auto;
+  min-height: 64px;
+  padding: 10px 16px;
+  border-radius: var(--pp-radius);
+  background: rgb(var(--mdui-color-surface-container-low));
+  border: 1px solid rgb(var(--mdui-color-outline-variant) / 0.55);
+  box-shadow: none;
+}
+
+.appbar__actions {
+  flex: none;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.appbar__play-btn {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+mdui-card.cover-card,
+mdui-card.card,
+mdui-card.board {
+  display: flex;
+  width: 100%;
+  background: rgb(var(--mdui-color-surface-container-low));
+  border-color: rgb(var(--mdui-color-outline-variant) / 0.55);
+}
+
+mdui-card.board {
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
+}
+
+mdui-chip.pack-status {
+  --mdui-comp-chip-container-height: 30px;
+  opacity: 0.9;
+}
+
+.mdui-proxy-btn--lg {
+  min-width: 88px;
+}
+
+.toggles .mdui-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 8px;
+  border-radius: var(--mdui-shape-corner-small);
+  background: rgb(var(--mdui-color-surface-container));
+}
+
+.toggles .mdui-switch-row label {
+  cursor: pointer;
+  font-size: 0.84rem;
+  color: rgb(var(--mdui-color-on-surface));
+  user-select: none;
+}
+
+.mdui-proxy-switch {
+  transform: scale(0.86);
+  transform-origin: right center;
+}
+
+.mdui-proxy-slider {
+  flex: 1;
+  min-width: 110px;
+}
